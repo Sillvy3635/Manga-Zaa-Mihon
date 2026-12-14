@@ -77,7 +77,9 @@ jobs:
             :src:th:mangajanaika:lintRelease \
             :src:th:mangajanaika:assembleRelease \
             :src:th:gomangax:lintRelease \
-            :src:th:gomangax:assembleRelease
+            :src:th:gomangax:assembleRelease \
+            :src:th:ntrnaja:lintRelease \
+            :src:th:ntrnaja:assembleRelease
 
       - name: Prepare release and store index
         id: prepare
@@ -88,7 +90,7 @@ jobs:
         run: |
           TAG="extensions"
           ASSETS=()
-          for MODULE in mangazaa bkkmanga mangasuper manga1668 upmanga kkmanga whytoon chibimanga mangajanaika gomangax; do
+          for MODULE in mangazaa bkkmanga mangasuper manga1668 upmanga kkmanga whytoon chibimanga mangajanaika gomangax ntrnaja; do
             APK=$(find "src/th/$MODULE/build" -type f -name '*.apk' -print -quit)
             JAR=$(find "src/th/$MODULE/build/outputs/jar/release" -type f -name '*.jar' -print -quit)
             test -n "$APK" || { echo "Missing APK for $MODULE"; exit 1; }
@@ -118,6 +120,7 @@ jobs:
             --module-dir src/th/chibimanga \
             --module-dir src/th/mangajanaika \
             --module-dir src/th/gomangax \
+            --module-dir src/th/ntrnaja \
             --output /tmp/manga-zaa-store \
             --repository "$GITHUB_REPOSITORY" \
             --tag "$TAG" \
